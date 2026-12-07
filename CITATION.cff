@@ -1,0 +1,22 @@
+# This template CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to replace its contents
+# with information about your lesson.
+# Remember to update this file periodically, 
+# ensuring that the author list and other fields remain accurate.
+
+cff-version: 1.2.0
+title: Introduction to VS Code with an AI Agent
+message: >-
+  Please cite this lesson using the information in this file
+  when you refer to it in publications, and/or if you
+  re-use, adapt, or expand on the content in your own
+  training material.
+type: dataset
+authors:
+  - given-names: Joel
+    family-names: Nitta
+abstract: >-
+  A half-day lesson teaching novice coders to use an AI
+  agent (Claude Code) inside VS Code, with git as a safety
+  net for tracking and undoing the agent's changes.
+license: CC-BY-4.0
