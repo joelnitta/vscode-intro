@@ -46,20 +46,39 @@ This is why we commit *before* each agent task: your last commit is a known good
 ## Undo, part 2: after you commit
 
 Sometimes you only notice a problem later. Because the agent's work is in its own commit, you can
-undo just that commit:
+undo just that commit by **reverting** it. VS Code doesn't have a button for this, so we use one
+git command in the terminal. To undo the most recent commit, open the terminal
+(**View > Terminal**) and run:
 
-1. In the Source Control view, open the **Graph** section and find the commit.
-2. Right-click it and choose **Revert Commit** (in some VS Code versions this is under the
-   **...** menu or in the Command Palette as **Git: Revert Commit**).
+```bash
+git revert HEAD --no-edit
+```
 
-**Reverting** creates a *new* commit that undoes the old one. The history still shows both
-what the agent did and that you undid it, so nothing is hidden.
+`HEAD` means "the most recent commit", and `--no-edit` accepts the standard commit message
+(`Revert "..."`) instead of opening an editor to write one.
+
+**Reverting** creates a *new* commit that undoes the old one. The history in the **Graph** section
+still shows both what the agent did and that you undid it, so nothing is hidden.
+
+![Reverting the most recent commit in the terminal (orange) adds a new "Revert" commit to the history (blue).](fig/git-revert.png){alt='Screenshot of VS Code. In the terminal, outlined in orange, the command "git revert HEAD --no-edit" has created a commit called Revert "Translate notes.md into French (done by Claude)", with 1 file changed. In the Graph section of the Source Control view, outlined in blue, the history now lists four commits: the Revert commit, the translation commit, "Describe survey sites in README", and "Add original field data".'}
+
+::::::::::::::::::::::::::::::::::::: callout
+
+### Why not "Undo Last Commit"?
+
+The Command Palette has a **Git: Undo Last Commit** command. It removes the commit from the history
+and leaves its changes in your files, ready to discard or edit. That is handy for fixing your own
+mistakes straight away, but it erases the record of what happened. When you are undoing the agent's
+work, reverting keeps an honest history of who did what.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-The location of **Revert Commit** in the VS Code UI has moved between versions. If learners can't
-find it, the terminal alternative is `git revert HEAD` (to undo the most recent commit),
-which opens an editor for the message. Save and close it to finish.
+To revert an older commit, not the most recent one, copy its ID (right-click the commit in the
+**Graph** section and choose **Copy Commit Hash**) and run `git revert <hash> --no-edit`.
+If a later commit changed the same lines, git may report a conflict. Help the learner through it
+rather than trying to teach conflict resolution here.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -107,7 +126,7 @@ Git records every change no matter who or what made it, and keeps it for as long
    `Translate notes.md into French.` Accept the change.
 3. Undo it using **Discard Changes** in the Source Control view.
 4. Ask again, accept, and this time **commit** the change.
-5. Now undo the commit using **Revert Commit**. Look at the history: what do you see?
+5. Now undo the commit by running `git revert HEAD --no-edit` in the terminal. Look at the history in the **Graph** section: what do you see?
 
 :::::::::::::::::::::::: solution
 
@@ -150,7 +169,7 @@ check and less likely to invent an answer.
 ::::::::::::::::::::::::::::::::::::: keypoints
 
 - Agents can invent facts, overreach, or guess silently, so verify.
-- Discard Changes undoes uncommitted work; Revert Commit undoes a commit while keeping the history.
+- Discard Changes undoes uncommitted work; `git revert` undoes a commit while keeping the history.
 - Claude Code's rewind is handy but doesn't track everything; git does.
 - Keep secrets and restricted data away from the agent, and read every command before allowing it.
 
