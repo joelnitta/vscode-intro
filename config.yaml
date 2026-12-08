@@ -74,6 +74,7 @@ episodes:
 - working-with-the-agent.md
 - prompting-and-context.md
 - when-things-go-wrong.md
+- dev-containers.md
 
 # Information for Learners
 learners:

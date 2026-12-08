@@ -29,4 +29,5 @@ No programming language is needed: all the examples use plain text, Markdown, CS
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 The lesson takes about **3 hours 20 minutes** including exercises, so with a short break it fits a half-day workshop.
+An optional bonus episode shows how to run the project, and the agent, in a **dev container**.
 Please follow the [setup instructions](learners/setup.md) before the workshop.

@@ -32,6 +32,32 @@ Learners use a shared API key that you provide.
 - [ ] Run through the episode 5 tasks once so you know roughly what results to expect.
 - [ ] Make sure the spending limit is set and you can watch usage in the Console during the workshop.
 
+## Bonus episode: dev containers
+
+The dev containers episode is **optional** and not counted in the half-day timing. Use it at the
+end if there is time, or point learners to it for later. Things to know:
+
+- Learners need Docker running, plus free disk space: the finished image is about 800 MB. The
+  first build took about 2 minutes on a fast connection. On conference Wi-Fi, ask learners to
+  build the container before the session, or build it yourself and demonstrate.
+- The API key is stored in a Docker **volume** (`claude-code-config`) mounted at
+  `/home/vscode/.claude`, not in the project. That follows Anthropic's advice not to mount
+  credential files from the host. After the workshop, learners can delete the volume with
+  `docker volume rm claude-code-config`, or delete the settings file in the container.
+- The `Dockerfile` creates `/home/vscode/.claude` owned by `vscode` before the volume is mounted.
+  Without that step, the new volume is owned by `root` and Claude Code can't save its settings.
+- Git commits work inside the container: the Dev Containers extension copies the learner's git
+  name and email into it.
+- **Apple silicon Macs:** if a learner has set `DOCKER_DEFAULT_PLATFORM=linux/amd64` (some
+  tutorials recommend it), Docker builds an Intel image and runs it under emulation. Claude Code
+  then crashes with "Claude Code couldn't start" and a segmentation fault. Unset the variable,
+  quit and reopen VS Code, and run **Dev Containers: Rebuild Container**.
+- Tested on macOS (Apple silicon) with VS Code 1.149, Dev Containers 0.486.0 and Claude Code
+  2.1.339: the build, csvkit, the pandoc rebuild, the `code ~/.claude/settings.json` step, the
+  settings volume surviving a rebuild, Manual mode at startup, and **Reopen Folder Locally**.
+  The API key step was tested with a placeholder key, which Claude Code sent and Anthropic
+  rejected, so no real request was answered. Not yet tested on Windows or Linux.
+
 ## Screenshots
 
 All screenshots are in `episodes/fig/`. They were taken on macOS with VS Code 1.149 and the

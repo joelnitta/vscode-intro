@@ -72,3 +72,11 @@ git --version
 
 You should see something like `git version 2.47.0`. If you get an error, please contact your
 instructor before the workshop.
+
+## Optional: Docker for the bonus episode
+
+The optional episode [Bonus: dev containers](../episodes/dev-containers.md) also needs
+**Docker**. You don't need it for the main workshop. If you want to do that episode, install
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS) or
+[Docker Engine](https://docs.docker.com/engine/install/) (Linux), start it, and check that
+`docker run --rm hello-world` prints `Hello from Docker!`.

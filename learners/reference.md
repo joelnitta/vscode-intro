@@ -25,8 +25,14 @@ Command Palette
 Commit
 :   A snapshot of your project saved in git, with a message, an author, and a time.
 
+Container
+:   An isolated environment, like a lightweight separate computer, with its own operating system and programs. A running copy of an image.
+
 Context
 :   Everything the model sees when answering: your prompt, the conversation so far, files it has read, and project instructions.
+
+Dev container
+:   A container that VS Code opens your project in, defined by files in the project's `.devcontainer` folder.
 
 Diff
 :   A view of the differences between two versions of a file: removed lines in red, added lines in green.
@@ -34,8 +40,14 @@ Diff
 Discard Changes
 :   Return a file to how it was at the last commit, throwing away uncommitted changes.
 
+`Dockerfile`
+:   A text file with the recipe for building a container image: the starting image and the programs to install.
+
 Hallucination
 :   A confident statement from an AI that is false or not supported by its sources.
+
+Image (container image)
+:   A saved, ready-made environment built from a `Dockerfile`, from which containers are started.
 
 Permission mode
 :   The setting that controls whether Claude Code must ask before editing files or running commands.
