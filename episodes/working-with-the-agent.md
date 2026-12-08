@@ -36,17 +36,28 @@ Every task in this episode follows the same five steps:
 Check that everything is committed, then ask:
 
 ```text
-In observations.csv, make the species names consistent: fix misspellings and
-use the same capitalisation everywhere. Don't change anything else.
+In observations.csv, make the species names consistent. Fix misspellings and
+use the same capitalisation everywhere, and do not change anything else.
 ```
 
-In **Manual** mode, Claude shows a side-by-side **diff** of the change it wants to make
-before it saves anything. Each change has buttons to **accept** or **reject** it.
+In **Manual** mode, Claude shows a side-by-side **diff** of each change it wants to make
+*before* it saves anything, and asks **"Make this edit to observations.csv?"** in the panel.
+You can answer:
 
-<!-- FIXME: add a screenshot of a proposed edit with accept/reject buttons: fig/proposed-edit.png -->
+- **Yes**: make this one edit,
+- **Yes, allow all edits and deletes this session**: stop asking (avoid this while you are learning),
+- **No**: don't make the edit,
+- or type into **Tell Claude what to do instead** to reject the edit and explain what was wrong.
 
-Read every red and green line. Did it only touch species names, as you asked? If so, accept.
+![Claude proposes an edit. The diff (blue) shows exactly what would change; the panel (orange) asks for your decision.](fig/claude-proposed-edit.png){alt='Screenshot of VS Code with a diff of observations.csv. Line 7 is outlined in blue: on the left "blue jay" is highlighted in red and on the right "Blue Jay" in green, with the note "Claude, 1 line changed". In the Claude Code panel on the right, a box outlined in orange asks "Make this edit to observations.csv?" with the options Yes; Yes, allow all edits and deletes this session; No; and a field "Tell Claude what to do instead".'}
+
+Read every red and green line. Did it only touch species names, as you asked? If so, choose **Yes**.
 If it changed something else, reject the change and tell Claude what was wrong.
+Claude may propose several edits one after another; check each one.
+
+When it has finished, Claude summarises what it did. Compare the summary with the diffs you approved.
+
+![Claude's summary after the three approved edits.](fig/claude-edit-summary.png){alt='Screenshot of the Claude Code panel showing a table of three changes: line 7 "blue jay" to "Blue Jay", line 12 "American Robbin" to "American Robin", and line 20 "Red winged Blackbird" to "Red-winged Blackbird". Claude adds that it did not touch anything else, including the lowercase "north pond" site name and the date formats, and that it has not committed the change.'}
 
 Then **verify**: open the Source Control view and click `observations.csv` to see the full diff
 against your last commit. Finally, commit it with a message such as:
