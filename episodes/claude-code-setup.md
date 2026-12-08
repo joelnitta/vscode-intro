@@ -26,6 +26,8 @@ exercises: 10
 2. Search for **Claude Code**.
 3. Check that the publisher is **Anthropic** (the extension ID is `anthropic.claude-code`), then click **Install**.
 
+![Searching for "claude code" finds many extensions. The official one is published by Anthropic.](fig/extensions-claude-code.png){alt='Screenshot of the Extensions Marketplace search results for "claude code". The first result, "Claude Code for VS Code" by Anthropic with a verified badge, is outlined in green. Below it are several similar-looking extensions from other publishers, such as "Chat for Claude Code", "Claude Code Assistant" and "Claude Code YOLO".'}
+
 ::::::::::::::::::::::::::::::::::::: caution
 
 ### Only install extensions you trust
@@ -97,10 +99,30 @@ Open the Claude Code panel in one of these ways:
 - click the **Spark** icon (✱) in the Activity Bar, or in the top-right corner of the editor when a file is open,
 - or open the Command Palette and run **Claude Code: Open in Side Bar**.
 
-<!-- FIXME: add a screenshot of the Claude Code panel here: fig/claude-panel.png -->
-
 At the bottom of the panel is the **prompt box** where you type requests. Claude Code works
 inside your **workspace folder** (`field-notes`).
+
+### Trust the folder
+
+The first time you use Claude Code in a folder, it asks whether you trust that folder.
+Settings files inside a project can make Claude Code run programs, so it only starts once you
+say yes. This is our own sample project, so click **Trust folder**. (Notice that the
+highlighted default button is **Don't trust**: read dialogs like this before pressing
+<kbd>Enter</kbd>.)
+
+![Claude Code asks whether to trust the folder before starting.](fig/claude-trust-folder.png){alt='Screenshot of a dialog titled "Trust this folder in Claude Code?" showing the path to the field-notes folder. It explains that the folder settings can run programs on your computer. The buttons are Cancel, Trust folder, and a highlighted Don’t trust.'}
+
+### Switch to Manual mode
+
+Claude Code has several **permission modes** that control how much it may do without asking you.
+Newer versions start in **Auto** mode, where Claude decides for itself which actions are safe.
+While you are learning, you want to see every change *before* it happens, so switch to
+**Manual**:
+
+1. Click the mode button at the bottom right of the prompt box (it shows a ⚡ in Auto mode).
+2. Choose **Manual**. The button changes to a ✋.
+
+![The mode menu. Choose Manual while you are learning.](fig/claude-mode-menu.png){alt='Screenshot of the Claude Code panel. A notice says "Auto mode is now Claude Code’s default permission mode." Below it, a Mode menu lists Manual (asks before edits and most commands, outlined in green), Accept edits, Plan, and Auto (currently ticked). The mode button at the bottom right of the prompt box is outlined in orange.'}
 
 ## Your first prompt
 
@@ -112,6 +134,8 @@ What files are in this folder, and what do you think this project is about?
 
 Claude will look at the files (you will see it reporting what it reads) and give you a summary.
 Nothing has been changed: check the Source Control view, which should still show no changes.
+
+![The end of Claude's answer. It has spotted problems in the data and suggests what to do next.](fig/claude-first-answer.png){alt='Screenshot of the Claude Code panel. The prompt "What files are in this folder, and what do you think this project is about?" is at the top. The end of the answer lists problems such as an unreliable count of -3 for Red-winged Blackbird, notes that the right value is unknown and someone should ask MS rather than guess, and offers to clean the CSV next.'}
 
 ::::::::::::::::::::::::::::::::::::: callout
 
@@ -126,14 +150,25 @@ you don't want to send.
 ## Permission modes: how much freedom does the agent get?
 
 Before Claude edits a file or runs a command, it may need your **permission**. The current
-**mode** is shown at the bottom of the prompt box; click it to change modes. The main ones are:
+**mode** is shown by the button at the bottom right of the prompt box; click it (or press
+<kbd>Shift</kbd>+<kbd>Tab</kbd> in the prompt box) to change modes. The modes are:
 
 | Mode | What it does | When to use |
 |---|---|---|
-| **Manual** | Asks you before editing files and before most commands | **Use this today.** You see every change before it happens |
+| **Manual** (✋) | Asks you before editing files and before most commands | **Use this today.** You see every change before it happens |
 | **Plan** | Only investigates and proposes a plan; makes no changes until you approve | Before larger tasks |
-| **Accept edits** | Edits files in your workspace without asking | Once you are experienced and your work is committed |
-| **Auto** | An automatic checker decides which actions are safe enough to allow | Experienced users |
+| **Accept edits** | Edits and deletes files in your workspace without asking | Once you are experienced and your work is committed |
+| **Auto** (⚡) | Claude judges which actions are lower-risk and runs them, blocks the rest, and rarely asks | Experienced users. This is the default in newer versions |
+
+::::::::::::::::::::::::::::::::::::: callout
+
+### Always start in Manual mode
+
+To make every new conversation start in Manual mode, open VS Code's Settings
+(<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>,</kbd>), search for **Claude Code initial permission mode**,
+and choose `manual`.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 When Claude wants to run a command, it shows you the exact command and asks you to allow it.
 **Read the command before you click allow.** If you don't understand it, choose to deny it and ask
