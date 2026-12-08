@@ -27,19 +27,26 @@ Learners use a shared API key that you provide.
 - [ ] Test the whole of episode 4 with the **current** Claude Code extension on a clean machine or
       user account, especially the API key setup (the docs and UI change often).
 - [ ] Check the names and locations of: the permission modes, the rewind button, `/usage`, and `/init` in the panel.
-- [ ] Check where **Revert Commit** is in the current VS Code Source Control view.
+- [ ] Check that `git revert HEAD --no-edit` works in the VS Code terminal on each operating system
+      (VS Code 1.149 has no built-in Revert Commit button, so episode 7 uses the terminal).
 - [ ] Run through the episode 5 tasks once so you know roughly what results to expect.
 - [ ] Make sure the spending limit is set and you can watch usage in the Console during the workshop.
 
-## Suggested screenshots
+## Screenshots
 
-The episodes contain `FIXME` comments where screenshots would help. Capture them with the current
-versions of VS Code and the extension and save them in `episodes/fig/`:
+All screenshots are in `episodes/fig/`. They were taken on macOS with VS Code 1.149 and the
+Claude Code extension 2.1.337, using a fresh VS Code profile (`code --user-data-dir <empty folder>`)
+so that no personal extensions, settings or names appear. Git commits in the screenshots use a
+dummy identity ("Aiko Learner"). The interface of both VS Code and the extension changes often:
+before teaching, skim the figures and tell learners where their screen may look different.
 
-- `vscode-window.png`: annotated VS Code window (Activity Bar, Side Bar, editor, Panel, Status Bar)
-- `diff-view.png`: Source Control diff view
-- `claude-panel.png`: Claude Code panel with prompt box and mode indicator
-- `proposed-edit.png`: a proposed edit with accept/reject buttons
+Things that changed in recent versions and affect this lesson:
+
+- Claude Code now starts in **Auto** permission mode. Episode 4 has learners switch to **Manual**.
+- Claude Code asks you to **trust the folder** before starting. The default button is **Don't trust**.
+- VS Code has no built-in **Revert Commit** command, so episode 7 uses `git revert HEAD --no-edit`
+  in the terminal.
+- In narrow windows, VS Code shows diffs **inline** rather than side by side.
 
 ## Teaching tips
 
