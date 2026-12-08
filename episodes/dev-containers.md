@@ -15,8 +15,8 @@ exercises: 20
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Explain what a dev container is and why it is useful when working with an AI agent.
-- Write a `Dockerfile` that installs the software a project needs.
-- Write a `devcontainer.json` that builds the container and installs Claude Code inside it.
+- Create a dev container configuration with VS Code, and add Claude Code to it.
+- Use Claude Code to write a `Dockerfile` that installs the software a project needs, and review it.
 - Reopen a project in a dev container, and rebuild it after changing the `Dockerfile`.
 - Describe what a dev container does and does not protect.
 
@@ -100,93 +100,163 @@ Next, install the **Dev Containers** extension in VS Code. In the Extensions vie
 As always before a change, make sure that the Source Control view shows no uncommitted changes
 in your `field-notes` project.
 
-## Write a Dockerfile
+## Create the configuration
+
+A dev container is described by a file called `devcontainer.json` in a folder called
+`.devcontainer`. You don't need to write it yourself: VS Code can create it from a template.
+
+1. Open the Command Palette and run **Dev Containers: Add Dev Container Configuration Files...**.
+2. Choose **Add configuration to workspace**, so that the configuration is saved in your project
+   and can be committed.
+3. Type `ubuntu` and choose the **Ubuntu** template, published by `devcontainers`.
+4. For the Ubuntu version, accept the default.
+5. VS Code offers a long list of **features**: ready-made add-ons for the container. Don't
+   choose any; click **OK**.
+6. Don't choose any optional files; click **OK** again.
+
+![Choosing the Ubuntu template.](fig/devcontainer-wizard-template.png){alt='Screenshot of the Add Dev Container Configuration Files menu with "ubuntu" typed in the search box. The result "Ubuntu, devcontainers: A simple Ubuntu container with Git and other common utilities installed" is outlined in orange.'}
+
+::::::::::::::::::::::::::::::::::::: caution
+
+### Features are like extensions
+
+Anyone can publish a feature, and many have similar names: searching the list for "claude" finds
+more than ten "Claude Code" features from different publishers. As with extensions, only add
+features from publishers you trust.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+VS Code creates `.devcontainer/devcontainer.json` and opens it. Most of the file is comments
+(lines starting with `//`) describing options you could add. The two lines that matter are:
+
+- `"name"`: the name VS Code shows for the container (`Ubuntu`).
+- `"image"`: the ready-made **image** to start from. Microsoft's `devcontainers/base` images come
+  with git and an ordinary user account called `vscode`. The part after the colon is a **tag**
+  that picks the version of Ubuntu.
+
+## Add Claude Code to the container
+
+Extensions that you installed on your computer don't automatically run inside a container, so
+you need to tell VS Code to install Claude Code there too.
+
+1. Open the Extensions view and find **Claude Code for VS Code** (you installed it in an earlier
+   episode).
+2. Right-click it and choose **Add to devcontainer.json**.
+3. Save `devcontainer.json`.
+
+![Right-click an extension to add it to the dev container configuration.](fig/devcontainer-add-extension.png){alt='Screenshot of the Extensions view with Claude Code for VS Code by Anthropic. Its right-click menu is open, and the item "Add to devcontainer.json" is outlined in orange. The new devcontainer.json is open in the editor beside it.'}
+
+VS Code adds a `"customizations"` section that lists `anthropic.claude-code`. Commit the new
+file, with a message such as `Add dev container configuration`.
+
+## Install your project's software with a Dockerfile
 
 Our project is a CSV file and some Markdown notes. A useful tool for that is
 [csvkit](https://csvkit.readthedocs.io/), a set of commands for working with CSV files, such as
 `csvstat` (summary statistics for each column) and `csvlook` (show a CSV file as a table).
-Instead of installing it on your own computer, we will install it in the container.
+There is no reliable ready-made feature for it, and a real research project usually needs its
+own mix of software anyway. The standard way to install it is a **`Dockerfile`**: a recipe that
+starts from an image and adds the programs your project needs.
 
-1. In the Explorer, create a new folder called `.devcontainer` (with the leading dot) in
-   `field-notes`.
-2. Inside it, create a file called `Dockerfile` (no file extension) with this content:
+This is a good job for the agent. Make sure Claude Code is in **Manual** mode and ask:
+
+```text
+Add a Dockerfile to .devcontainer that installs csvkit, and make devcontainer.json use it.
+```
+
+Claude treats files in `.devcontainer` as **sensitive**, because they control what runs on your
+computer, so it asks before writing each one, even in modes that normally don't ask. Read each
+proposed change before you approve it.
+
+![Claude asks before creating the Dockerfile and warns that it is a sensitive file (orange). The proposed file is shown in the editor (blue).](fig/devcontainer-claude-dockerfile.png){alt='Screenshot of VS Code. The editor shows the proposed new Dockerfile, outlined in blue: FROM mcr.microsoft.com/devcontainers/base:resolute, a comment, and a RUN apt-get command that installs csvkit. In the Claude Code panel, outlined in orange, Claude asks "Allow write to Dockerfile?", with the warning "This is a sensitive file." and the options Yes, Yes allow all edits and deletes this session, No, and Tell Claude what to do instead.'}
+
+![Claude then proposes to replace the "image" line in devcontainer.json with a "build" section that uses the Dockerfile (blue).](fig/devcontainer-claude-json.png){alt='Screenshot of a diff of devcontainer.json. Outlined in blue, the lines with the comment and "image": "mcr.microsoft.com/devcontainers/base:resolute" are removed, and lines with "build": { "dockerfile": "Dockerfile" } are added. The Claude Code panel, outlined in orange, asks "Make this edit to devcontainer.json?" and warns "This is a sensitive file."'}
+
+::::::::::::::::::::::::::::::::::::: checklist
+
+### Check before you approve
+
+- The `Dockerfile` starts `FROM` the same image that `devcontainer.json` used.
+- It installs csvkit, and nothing you didn't ask for.
+- In `devcontainer.json`, only the `"image"` line (and its comment) is replaced, by a `"build"`
+  section. The Claude Code extension is still listed.
+- Neither file contains an API key, password, or other secret.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
+
+The result should look like this. Comments and small details may differ.
 
 ```dockerfile
-# Start from a ready-made Ubuntu Linux image for dev containers, from Microsoft
-FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+FROM mcr.microsoft.com/devcontainers/base:resolute
 
-# Install the extra programs this project needs
+# Install csvkit for working with CSV data
 RUN apt-get update \
+    && export DEBIAN_FRONTEND=noninteractive \
     && apt-get install -y --no-install-recommends csvkit \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
-
-# Make a folder for Claude Code's settings, owned by the "vscode" user
-RUN mkdir -p /home/vscode/.claude && chown vscode:vscode /home/vscode/.claude
 ```
 
 Line by line:
 
-- `FROM` names the image to start from. Microsoft's `devcontainers/base` images come with git
-  and a user account called `vscode`, which makes them a good starting point. The part after the
-  colon (`ubuntu-24.04`) is a **tag** that picks the version, so that the container doesn't
-  change under you when a newer Ubuntu comes out.
+- `FROM` names the image to start from: the same one the template used.
 - `RUN` runs a command while the image is being built. `apt-get` is Ubuntu's package manager.
-  We update its list of packages, install `csvkit`, and then delete the downloaded list so the image
+  The command updates its list of packages, installs `csvkit` without asking any questions
+  (`DEBIAN_FRONTEND=noninteractive`, `-y`), and then deletes the downloaded files so that the image
   stays small. The `\` at the end of a line continues the command on the next line.
-- The last `RUN` makes a folder for Claude Code's settings. We use it in the next section.
 
-## Write devcontainer.json
+In `devcontainer.json`, the `"build"` section tells VS Code to build the image from the
+`Dockerfile` in the same folder, instead of using the ready-made image directly.
 
-The second file tells VS Code how to use the `Dockerfile`. In `.devcontainer`, create
-`devcontainer.json`:
+::::::::::::::::::::::::::::::::::::: spoiler
+
+### Backup: copy and paste
+
+If Claude's version looks different from the description above, or the container doesn't build in
+the next step, reject or undo the changes and use these files instead.
+
+`.devcontainer/Dockerfile`:
+
+```dockerfile
+FROM mcr.microsoft.com/devcontainers/base:resolute
+
+# Install csvkit for working with CSV data
+RUN apt-get update \
+    && export DEBIAN_FRONTEND=noninteractive \
+    && apt-get install -y --no-install-recommends csvkit \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+```
+
+`.devcontainer/devcontainer.json`:
 
 ```json
 {
-  "name": "field-notes",
+  "name": "Ubuntu",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "remoteUser": "vscode",
   "customizations": {
     "vscode": {
-      "extensions": ["anthropic.claude-code"],
-      "settings": {
-        "claudeCode.initialPermissionMode": "manual"
-      }
+      "extensions": ["anthropic.claude-code"]
     }
-  },
-  "mounts": [
-    "source=claude-code-config,target=/home/vscode/.claude,type=volume"
-  ],
-  "containerEnv": {
-    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
   }
 }
 ```
 
-- `name` is the name VS Code shows for the container.
-- `build` says to build the image from our `Dockerfile`, in the same folder.
-- `remoteUser` means you (and Claude) work as the ordinary user `vscode`, not as the all-powerful
-  `root` user.
-- `customizations` lists the VS Code extensions to install **inside** the container. Most
-  extensions that you installed on your computer don't run in the container automatically, so we
-  list Claude Code here. It also sets VS Code settings for the container: here, that Claude Code
-  always starts in **Manual** mode, for everyone who opens the project.
-- `mounts` and `containerEnv` give Claude Code a place to keep its settings (including the API
-  key) that is **outside** the project folder and survives when the container is rebuilt. It is a
-  Docker **volume**: storage managed by Docker, separate from your files.
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: caution
 
 ### No secrets in `.devcontainer`
 
 The `.devcontainer` folder is part of your project and will be committed and shared, so never put
-an API key or password in `Dockerfile` or `devcontainer.json`. We put the key in the volume
-instead, as described below.
+an API key or password in `Dockerfile` or `devcontainer.json`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Commit both files with a message such as `Add dev container with csvkit`.
+Commit both files with a message that records who did what, such as
+`Install csvkit with a Dockerfile (written by Claude Code, reviewed by me)`.
 
 ## Reopen the project in the container
 
@@ -198,12 +268,13 @@ offer this in a notification, since it has noticed the `.devcontainer` folder.
 The first time, this takes a few minutes: Docker downloads the base image, runs the steps in your
 `Dockerfile`, and VS Code installs its server and the Claude Code extension in the container.
 Click **show log** in the notification if you want to watch. Next time it starts much faster, because
-the image is saved.
+the image is saved. This is also the real test of the `Dockerfile`: if a step fails, the log
+shows which one.
 
 When it is ready, the indicator at the bottom-left corner of the window shows
-**Dev Container: field-notes** (followed by the name of your Docker setup). The Explorer shows the same files as before: the project folder
-on your computer is **shared** with the container, not copied, so changes made in the container
-appear in your real files and in git.
+**Dev Container: Ubuntu** (followed by the name of your Docker setup). The Explorer shows the same
+files as before: the project folder on your computer is **shared** with the container, not copied,
+so changes made in the container appear in your real files and in git.
 
 Open a terminal (**View > Terminal**) and try:
 
@@ -215,7 +286,7 @@ csvlook observations.csv | head
 `whoami` prints `vscode`, the user inside the container. `csvlook` works, even though you never
 installed csvkit on your own computer.
 
-![Working inside the container. The indicator (orange) shows where VS Code is connected, the terminal (blue) runs commands in the container, and Claude Code starts in Manual mode (green).](fig/devcontainer-terminal.png){alt='Screenshot of VS Code connected to a dev container. The indicator at the bottom left, outlined in orange, reads "Dev Container: field-notes @ desktop-linux". In the terminal, outlined in blue, the command whoami prints vscode, and csvlook observations.csv shows the first rows of the data as a table. In the Claude Code panel on the right, the mode button reads Manual, outlined in green.'}
+![Working inside the container. The indicator (orange) shows where VS Code is connected, the terminal (blue) runs commands in the container, and Claude Code is in Manual mode (green).](fig/devcontainer-terminal.png){alt='Screenshot of VS Code connected to a dev container. The indicator at the bottom left, outlined in orange, reads "Dev Container: Ubuntu @ desktop-linux". In the terminal, outlined in blue, the command whoami prints vscode, and csvlook observations.csv shows the first rows of the data as a table. In the Claude Code panel on the right, the mode button reads Manual, outlined in green.'}
 
 ## Connect Claude Code inside the container
 
@@ -226,17 +297,18 @@ needs the API key once more. In the container's terminal, run:
 code ~/.claude/settings.json
 ```
 
-This opens a new, empty file in the container's settings volume. Paste in the same content as in
+This opens a new, empty settings file *inside the container*. Paste in the same content as in
 [Setting up Claude Code](claude-code-setup.md#connect-claude-code-to-the-api-key), with your
 workshop key, and save. Then run **Developer: Reload Window** from the Command Palette.
 
 ![Opening Claude Code's settings file inside the container from the terminal (orange), and the line that gives it the API key (blue).](fig/devcontainer-settings.png){alt='Screenshot of VS Code. In the terminal, outlined in orange, the command code ~/.claude/settings.json has been run. The editor above shows settings.json with the line "apiKeyHelper": "echo sk-ant-PASTE-YOUR-WORKSHOP-KEY-HERE", outlined in blue.'}
 
-Open the Claude Code panel. As before, Claude Code asks you to trust the folder. This time it
-starts in **Manual** mode straight away, because of the setting in `devcontainer.json`.
+Open the Claude Code panel. As before, Claude Code asks you to trust the folder. Check that it is
+in **Manual** mode.
 
-Because the settings are in a volume, you only need to do this once: they are kept when the
-container is rebuilt. They are also kept *out* of your project folder, so they can't be committed.
+This settings file lives in the container, not in your project folder, so it can't be committed.
+It is also thrown away when the container is **rebuilt**, so you will need to repeat this step
+after a rebuild.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
@@ -275,17 +347,20 @@ container. Everyone else on the project gets the same program the next time they
 
 [Pandoc](https://pandoc.org/) converts documents between formats, for example from Markdown to HTML.
 
-1. Edit the `Dockerfile` so that it installs `pandoc` as well as `csvkit`.
+1. Ask Claude to install pandoc as well, for example: `Also install pandoc in the Dockerfile.`
+   Review the change before you approve it.
 2. Run **Dev Containers: Rebuild Container** from the Command Palette.
-3. In the terminal, check that `pandoc --version` works.
-4. Ask Claude to convert `notes.md` into `notes.html` with pandoc. Review the command, then open the
+3. Rebuilding makes a fresh container, so give Claude Code the API key again, as in
+   [Connect Claude Code inside the container](#connect-claude-code-inside-the-container).
+4. In the terminal, check that `pandoc --version` works.
+5. Ask Claude to convert `notes.md` into `notes.html` with pandoc. Review the command, then open the
    result in the editor.
-5. Commit the change to the `Dockerfile` with a helpful message. Should `notes.html` be
+6. Commit the change to the `Dockerfile` with a helpful message. Should `notes.html` be
    committed too?
 
 :::::::::::::::::::::::: solution
 
-Add `pandoc` to the same `apt-get install` line:
+The `apt-get install` line should now include pandoc:
 
 ```dockerfile
     && apt-get install -y --no-install-recommends csvkit pandoc \
@@ -300,6 +375,22 @@ change separately, so the history shows when and why pandoc was added.
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
+
+## Using this for your own research
+
+The same steps work for any project:
+
+1. Run **Dev Containers: Add Dev Container Configuration Files...** and add Claude Code to the
+   configuration.
+2. Ask Claude to write a `Dockerfile` that installs what *your* project needs. Be specific about
+   the software and, when it matters, the versions: for example "R 4.5 with the tidyverse and
+   sf packages", or "Python 3.13 with pandas and the GDAL command-line tools".
+3. Review the changes, rebuild, and check that the software works in the container's terminal.
+4. Commit `.devcontainer`. Collaborators who open the project get the same environment, and so does
+   the agent.
+
+As your list of dependencies grows, the `Dockerfile` becomes a record of exactly what your analysis
+needs, which also helps others reproduce your results.
 
 ## What a container does and doesn't protect
 
@@ -325,6 +416,8 @@ and restricted data out of the project and out of the container.
   [reference dev container for Claude Code](https://code.claude.com/docs/en/devcontainer)
   that adds a **firewall** limiting which websites the container can reach. It is meant for
   experienced users who want to let the agent work with fewer permission prompts.
+- To keep Claude Code's settings when the container is rebuilt, store them in a Docker
+  **volume**, as described in Anthropic's dev container documentation.
 - Dev containers also work in the cloud: GitHub Codespaces can build a container from the same
   `.devcontainer` folder.
 - To learn more about images, `Dockerfile`s, and using containers in research, work through
@@ -343,8 +436,8 @@ The container's programs (csvkit, pandoc) are no longer available until you reop
 ::::::::::::::::::::::::::::::::::::: keypoints
 
 - A dev container runs your project's tools, and the agent, in an isolated Linux environment defined by files in `.devcontainer`.
-- A `Dockerfile` is the recipe for the environment; rebuild the container after you change it.
-- `devcontainer.json` tells VS Code how to build the container and which extensions to install in it.
+- VS Code can create `devcontainer.json` from a template, and add extensions to it from the Extensions view.
+- A `Dockerfile` is the recipe for your project's software. The agent can write it, but review it, and rebuild the container to test it.
 - Commit `.devcontainer` so that collaborators get the same environment, but never put secrets in it.
 - A container limits what the agent can reach, but it can still change your project files, so keep using git.
 

@@ -37,26 +37,41 @@ Learners use a shared API key that you provide.
 The dev containers episode is **optional** and not counted in the half-day timing. Use it at the
 end if there is time, or point learners to it for later. Things to know:
 
-- Learners need Docker running, plus free disk space: the finished image is about 800 MB. The
-  first build took about 2 minutes on a fast connection. On conference Wi-Fi, ask learners to
-  build the container before the session, or build it yourself and demonstrate.
-- The API key is stored in a Docker **volume** (`claude-code-config`) mounted at
-  `/home/vscode/.claude`, not in the project. That follows Anthropic's advice not to mount
-  credential files from the host. After the workshop, learners can delete the volume with
-  `docker volume rm claude-code-config`, or delete the settings file in the container.
-- The `Dockerfile` creates `/home/vscode/.claude` owned by `vscode` before the volume is mounted.
-  Without that step, the new volume is owned by `root` and Claude Code can't save its settings.
+- Learners need Docker running, plus free disk space: the finished image is about 1.2 GB with
+  csvkit and pandoc. The first build took a couple of minutes on a fast connection. On conference
+  Wi-Fi, ask learners to build the container before the session, or build it yourself and
+  demonstrate.
+- Docker Desktop keeps images on a virtual disk of fixed size, separate from the computer's free
+  space. If it fills up, commands in the container fail with "No space left on device". Learners
+  who already use Docker may need to remove old images (`docker image prune`, or the Images tab in
+  Docker Desktop) or raise the limit in Settings > Resources.
+- No JSON is written by hand. The configuration comes from **Dev Containers: Add Dev Container
+  Configuration Files...** (Ubuntu template, default version, no features), and Claude Code is
+  added with **Add to devcontainer.json** in the Extensions view's right-click menu.
+- The `Dockerfile` comes from a one-line prompt. In testing (Claude Code 2.1.339), six runs of the
+  prompt all produced the same `Dockerfile` (apart from comments) and the same `"build"` change,
+  and the result built and worked. The episode includes a copy-paste backup in case a learner's
+  result differs.
+- Claude Code treats `.devcontainer` as **sensitive** and asks before writing there, even in
+  Accept edits mode. That is expected; use it to talk about why these files deserve review.
+- The wizard's default Ubuntu version changes over time (it was 26.04, "resolute", when this
+  episode was tested), and the template names the container "Ubuntu".
+- The API key goes in `~/.claude/settings.json` *inside* the container. It is lost when the
+  container is rebuilt, so learners paste it again in the pandoc exercise. Anthropic's dev
+  container documentation shows how to keep it in a Docker volume instead.
 - Git commits work inside the container: the Dev Containers extension copies the learner's git
   name and email into it.
 - **Apple silicon Macs:** if a learner has set `DOCKER_DEFAULT_PLATFORM=linux/amd64` (some
-  tutorials recommend it), Docker builds an Intel image and runs it under emulation. Claude Code
-  then crashes with "Claude Code couldn't start" and a segmentation fault. Unset the variable,
-  quit and reopen VS Code, and run **Dev Containers: Rebuild Container**.
+  tutorials recommend it), Docker builds an Intel image and runs it under emulation. The terminal
+  then fails with "The terminal process failed to launch ... uv_tty_init returned EINVAL", and
+  Claude Code crashes with "Claude Code couldn't start" and a segmentation fault. VS Code picks up
+  the variable from the shell startup file even when it is opened from the Dock. Remove it, quit
+  and reopen VS Code, and run **Dev Containers: Rebuild Container**.
 - Tested on macOS (Apple silicon) with VS Code 1.149, Dev Containers 0.486.0 and Claude Code
-  2.1.339: the build, csvkit, the pandoc rebuild, the `code ~/.claude/settings.json` step, the
-  settings volume surviving a rebuild, Manual mode at startup, and **Reopen Folder Locally**.
-  The API key step was tested with a placeholder key, which Claude Code sent and Anthropic
-  rejected, so no real request was answered. Not yet tested on Windows or Linux.
+  2.1.339: the wizard, Add to devcontainer.json, the Claude prompt, the build, csvkit and pandoc,
+  the `code ~/.claude/settings.json` step, and **Reopen Folder Locally**. The API key step was
+  tested with a placeholder key, which Claude Code sent and Anthropic rejected, so no real request
+  was answered. Not yet tested on Windows or Linux.
 
 ## Screenshots
 
