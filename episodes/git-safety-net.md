@@ -78,8 +78,12 @@ fails in VS Code with an error like *"Make sure you configure your user.name and
 1. Click the **Source Control** icon in the Activity Bar (it looks like a branching line).
 2. Click **Initialize Repository**.
 
+![The Source Control view in a folder that is not yet a git repository.](fig/scm-initialize.png){alt='Screenshot of the VS Code Source Control view. It says the folder does not have a Git repository and shows a blue Initialize Repository button, outlined in orange, and a Publish to GitHub button below it.'}
+
 Your `field-notes` folder is now a **git repository**. The Source Control view lists every file
 under **Changes** with a **U** next to it: these are *untracked* files that git has never saved.
+
+![After initializing, every file is listed as untracked (U).](fig/scm-untracked.png){alt='Screenshot of the Source Control view after initializing the repository. A commit message box and Commit button are at the top. Under Changes, notes.md, observations.csv and README.md are each marked with a green U, labelled "U = untracked".'}
 
 ## Your first commit
 
@@ -90,7 +94,18 @@ A commit happens in two steps:
 2. **Commit** them. Type a message in the box at the top, such as
    `Add original field data`, and click **Commit**.
 
+![Staged files are marked A (added). Write a message, then click Commit.](fig/scm-commit.png){alt='Screenshot of the Source Control view with three files under Staged Changes, each marked A. The message box containing "Add original field data" is outlined in blue and labelled "1. Write a message"; the Commit button is outlined in green and labelled "2. Click Commit".'}
+
 The list of changes is now empty: everything in the folder is saved in git.
+
+::::::::::::::::::::::::::::::::::::: callout
+
+### Forgot to stage?
+
+If you click **Commit** when nothing is staged, VS Code asks whether to stage all your changes
+and commit them directly. Answering **Yes** is fine when you want to commit everything that changed.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: callout
 
@@ -105,13 +120,25 @@ When the agent made the change, say so, for example
 
 ## Seeing what changed: the diff
 
-Open `README.md` and add another line, for example `Survey leads: AK, JT, MS.`, then save.
+Open `README.md`, change the description to
+`Bird counts from the spring 2026 survey at North Pond, Oak Woods, and Meadow.`
+and add a new line `Survey leads: AK, JT, MS.`, then save.
 
 Back in Source Control, `README.md` appears under **Changes** with an **M** (modified).
 Click it. VS Code opens a **diff** view: the old version on the left, the new version on the
 right, with removed lines in red and added lines in green.
 
-<!-- FIXME: add a screenshot of the diff view here: fig/diff-view.png -->
+![A diff of README.md: the last commit on the left, your current version on the right.](fig/diff-view.png){alt='Screenshot of a side-by-side diff of README.md. On the left, the line "Bird counts from the spring survey." is highlighted in red. On the right, the new lines "Bird counts from the spring 2026 survey at North Pond, Oak Woods, and Meadow." and "Survey leads: AK, JT, MS." are highlighted in green.'}
+
+::::::::::::::::::::::::::::::::::::: callout
+
+### Side by side or inline?
+
+If the VS Code window is narrow, the diff may be shown **inline** instead: one column, with the
+removed line in red directly above the added line in green. It's the same information. Making the
+window wider switches back to side by side.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 Reading diffs is the most important skill for working with an agent. **Every time** the agent
 changes something, this is where you check its work.
@@ -121,6 +148,8 @@ changes something, this is where you check its work.
 Suppose you don't want that change after all. In the Source Control view, hover over
 `README.md` and click the **Discard Changes** arrow (↶). Confirm, and the file goes back to
 how it was at the last commit.
+
+![Buttons appear next to a changed file when you hover over it.](fig/scm-discard.png){alt='Screenshot of the Source Control view with README.md listed under Changes, marked M. Next to it are three small buttons; the curved-arrow Discard Changes button is circled in orange and the plus-sign Stage button is circled in green.'}
 
 ::::::::::::::::::::::::::::::::::::: caution
 
@@ -134,7 +163,10 @@ because it never saved them. That's one more reason to commit often.
 ## Looking at the history
 
 To see past commits, expand the **Graph** section at the bottom of the Source Control view (in older versions of VS Code, the **Timeline** section of the Explorer).
-Each entry shows the message, author, and time. Clicking a commit shows which files it changed.
+Each entry shows the commit message and its author (hover over it to see the time).
+Clicking a commit shows which files it changed.
+
+![The Graph section lists commits, newest first.](fig/scm-graph.png){alt='Screenshot of the Source Control view. In the Graph section at the bottom, outlined in blue, are two commits: "Describe survey sites in README" (marked main) and "Add original field data" by Aiko Learner.'}
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
