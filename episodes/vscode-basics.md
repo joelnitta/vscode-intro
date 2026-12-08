@@ -49,7 +49,7 @@ them access to folders you are happy for them to read and change.
 
 ## The parts of the window
 
-<!-- FIXME: add an annotated screenshot of the VS Code window here: fig/vscode-window.png -->
+![The main parts of the VS Code window.](fig/vscode-window.png){alt='Screenshot of VS Code with the field-notes folder open. Coloured boxes label five areas: the Activity Bar, a narrow column of icons on the far left; the Side Bar, showing the Explorer file list; the Editor, showing README.md; the Panel below the editor, showing the Terminal; and the Status Bar along the bottom edge.'}
 
 - **Activity Bar** (the narrow strip of icons on the far left): switches what the Side Bar shows.
   The ones we use today are **Explorer** (files), **Search**, **Source Control** (git), and **Extensions**.
@@ -86,12 +86,27 @@ To see how a Markdown file will look, open it and click the **Open Preview to th
 in the top-right corner of the editor, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> then <kbd>V</kbd>
 (<kbd>Cmd</kbd>+<kbd>K</kbd> then <kbd>V</kbd> on macOS).
 
+![A Markdown file (left) and its preview (right).](fig/markdown-preview.png){alt='Screenshot of VS Code with README.md open twice, side by side. On the left is the plain text, starting with "# Field notes". On the right is the preview tab, where the same text appears as a large formatted heading "Field notes" followed by a paragraph.'}
+
 ## The Command Palette
 
 Almost everything VS Code can do is available from the **Command Palette**. Open it with
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on macOS)
 and start typing what you want, for example `preview` or `terminal`. If you forget a menu location
 or shortcut, the Command Palette is the place to look.
+
+![Searching the Command Palette for "word wrap". The keyboard shortcut is shown on the right.](fig/command-palette.png){alt='Screenshot of the Command Palette open at the top of the VS Code window with the text "word wrap" typed in. The first result, "View: Toggle Word Wrap", is highlighted and shows its keyboard shortcut, Option+Z.'}
+
+::::::::::::::::::::::::::::::::::::: callout
+
+### The Command Palette depends on where you are
+
+The Command Palette only lists commands that make sense for the part of the window that is
+currently active. For example, **View: Toggle Word Wrap** only appears when a text file is
+active in the editor, not when a Markdown preview is. If you can't find a command,
+click inside the file you want to work on and try again.
+
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## The integrated terminal
 
@@ -121,7 +136,7 @@ README.md  notes.md  observations.csv
 
 1. Five columns: `date`, `site`, `species`, `count`, `observer`.
 2. Search finds `Mallard` on 4 lines in `observations.csv` (and a mention of "mallards" in `notes.md`, because search ignores upper/lower case by default).
-3. Search the Command Palette for `word wrap` and find **View: Toggle Word Wrap**. The shortcut is shown on the right (usually <kbd>Alt</kbd>+<kbd>Z</kbd>, or <kbd>Option</kbd>+<kbd>Z</kbd> on macOS).
+3. Search the Command Palette for `word wrap` and find **View: Toggle Word Wrap**. The shortcut is shown on the right (usually <kbd>Alt</kbd>+<kbd>Z</kbd>, or <kbd>Option</kbd>+<kbd>Z</kbd> on macOS). If the command doesn't appear, click inside `observations.csv` first: it is only listed when a text file is active.
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
