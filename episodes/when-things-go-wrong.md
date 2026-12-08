@@ -164,7 +164,7 @@ check and less likely to invent an answer.
   [Version Control with Git](https://swcarpentry.github.io/git-novice/).
 - Read the [Claude Code documentation](https://code.claude.com/docs) to learn about other features.
 - When you use your own account after the workshop, remove the workshop key from
-  `~/.claude/settings.json` (delete the `"env"` entry) and restart VS Code.
+  `~/.claude/settings.json` (delete the `apiKeyHelper` line, or the whole file) and restart VS Code.
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 

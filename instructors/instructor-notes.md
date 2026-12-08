@@ -47,6 +47,8 @@ Things that changed in recent versions and affect this lesson:
 - VS Code has no built-in **Revert Commit** command, so episode 7 uses `git revert HEAD --no-edit`
   in the terminal.
 - In narrow windows, VS Code shows diffs **inline** rather than side by side.
+- The Claude Code panel ignores an API key given as `"env": {"ANTHROPIC_API_KEY": ...}`, unless it
+  has already been approved, and it never asks for approval. Episode 4 uses `apiKeyHelper` instead.
 
 ## Teaching tips
 

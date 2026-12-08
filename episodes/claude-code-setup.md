@@ -58,11 +58,13 @@ folder. That way it can never be accidentally committed to git or shared with yo
 
    ```json
    {
-     "env": {
-       "ANTHROPIC_API_KEY": "sk-ant-PASTE-YOUR-WORKSHOP-KEY-HERE"
-     }
+     "apiKeyHelper": "echo sk-ant-PASTE-YOUR-WORKSHOP-KEY-HERE"
    }
    ```
+
+   `apiKeyHelper` is a command that Claude Code runs whenever it needs the key. Here the command
+   is simply `echo`, which prints the key. Keep the space between `echo` and the key, and the
+   double quotes around the whole command.
 
 3. Save the file, and then quit and restart VS Code so that Claude Code picks up the setting.
 
@@ -82,11 +84,15 @@ If the folder doesn't exist yet, you can create it in the VS Code terminal with 
 These details change between extension versions. **Test the whole flow with the current extension
 before the workshop.**
 
-- The first time Claude Code sees the key, it asks whether to use it. Learners should accept.
-  The choice can be changed later with `/config` (the "Use custom API key" setting).
-- If the panel still shows a sign-in screen after a restart, try (a) quitting VS Code completely and
-  starting it from a terminal with `code .`, or (b) putting the variable in VS Code's own setting
-  `claudeCode.environmentVariables` instead (Settings > search "Claude Code environment").
+- Use `apiKeyHelper`, **not** `"env": {"ANTHROPIC_API_KEY": "..."}`. In testing with extension
+  2.1.339, the panel ignored a key set through `env`: Claude Code wants that kind of key approved
+  first, but the panel never asks, so learners just see "Not logged in · Please run /login".
+  `apiKeyHelper` needs no approval.
+- If the panel shows a sign-in screen or "Not logged in", check `settings.json` for typos (it must be
+  valid JSON, with `echo` followed by a space and the key), save it, and run
+  **Developer: Reload Window**.
+- A wrong or revoked key isn't reported straight away: Claude shows "Retrying in …" for a couple of
+  minutes before giving up with an error.
 - On the sign-in screen, the **"Anthropic Console"** option is a *browser* sign-in to an Anthropic
   Console account. It is **not** the way to use a shared workshop key.
 
