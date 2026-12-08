@@ -10,6 +10,9 @@
     <loc>https://joelnitta.github.io/vscode-intro/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://joelnitta.github.io/vscode-intro/aio.html</loc>
+  </url>
+  <url>
     <loc>https://joelnitta.github.io/vscode-intro/citation.html</loc>
   </url>
   <url>
@@ -20,6 +23,9 @@
   </url>
   <url>
     <loc>https://joelnitta.github.io/vscode-intro/git-safety-net.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro/images.html</loc>
   </url>
   <url>
     <loc>https://joelnitta.github.io/vscode-intro/index.html</loc>
@@ -34,6 +40,9 @@
     <loc>https://joelnitta.github.io/vscode-intro/instructor/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://joelnitta.github.io/vscode-intro/instructor/aio.html</loc>
+  </url>
+  <url>
     <loc>https://joelnitta.github.io/vscode-intro/instructor/citation.html</loc>
   </url>
   <url>
@@ -46,10 +55,19 @@
     <loc>https://joelnitta.github.io/vscode-intro/instructor/git-safety-net.html</loc>
   </url>
   <url>
+    <loc>https://joelnitta.github.io/vscode-intro/instructor/images.html</loc>
+  </url>
+  <url>
     <loc>https://joelnitta.github.io/vscode-intro/instructor/index.html</loc>
   </url>
   <url>
+    <loc>https://joelnitta.github.io/vscode-intro/instructor/instructor-notes.html</loc>
+  </url>
+  <url>
     <loc>https://joelnitta.github.io/vscode-intro/instructor/introduction.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro/instructor/key-points.html</loc>
   </url>
   <url>
     <loc>https://joelnitta.github.io/vscode-intro/instructor/profiles.html</loc>
@@ -70,7 +88,13 @@
     <loc>https://joelnitta.github.io/vscode-intro/instructor/working-with-the-agent.html</loc>
   </url>
   <url>
+    <loc>https://joelnitta.github.io/vscode-intro/instructor-notes.html</loc>
+  </url>
+  <url>
     <loc>https://joelnitta.github.io/vscode-intro/introduction.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro/key-points.html</loc>
   </url>
   <url>
     <loc>https://joelnitta.github.io/vscode-intro/profiles.html</loc>
